@@ -1,4 +1,9 @@
 # Projeto-Maestro
+ATUALIZAÇÃO CONFLUENT kAFKA
+A instalação dever seguir agora o guia atualizado para Windows ou Linux
+A pasta atual do servidor é a pasta zipada MAESTRO CONFLUENT KAFKA
+Ao rodar o ambiente totalmente simulado após testes reais com os IoTs, verifique os IDs nos simuladores eles podem está diferentes.
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 MAESTRO.zip --> ORQUESTRADOR PURO PARA RODAR COM DEMAIS DISPOSITOS EXTERNOS<br>
 MAESTRO_simulação.zip --> SIMULA SOLICITAÇÕES | GERADOR EXTERNO DE TAREFAS (OPEN CLAW) |APENAS ROBÔS MOBILE E KINOVA<br>
 <br>
