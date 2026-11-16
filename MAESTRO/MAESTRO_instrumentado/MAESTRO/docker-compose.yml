@@ -1,0 +1,136 @@
+version: "3.8"
+
+# ============================================================
+# BARRAMENTO DE EVENTOS - MAESTRO
+# ============================================================
+# Kafka rodando em modo KRaft (sem Zookeeper), pensado para
+# desenvolvimento local no Windows/Linux via Docker Desktop.
+#
+# ------------------------------------------------------------
+# COMO SUBIR (RECOMENDADO) - detecta o IP automaticamente
+# ------------------------------------------------------------
+# Use os scripts wrapper na raiz do projeto em vez de chamar
+# "docker compose up -d" direto: eles detectam o IP desta máquina
+# na rede ATUAL (Wi-Fi de casa, do trabalho, etc.) e já sobem o
+# Kafka anunciando esse endereço, para que máquinas remotas
+# consigam se conectar sem você precisar editar nada a cada troca
+# de rede:
+#
+#   Linux/Mac:   ./subir_kafka.sh
+#   Windows:     subir_kafka.bat
+#
+# Rode o script de novo sempre que trocar de rede com o Kafka já no
+# ar - ele detecta o IP novo e reinicia só o container do Kafka
+# para aplicar (o histórico em kafka-data não é afetado).
+#
+# Uso direto (sem detecção automática, cai em "localhost" - só
+# funciona para tudo rodando na mesma máquina):
+#   docker compose up -d        -> sobe o broker + UI de inspeção
+#   docker compose down         -> derruba tudo
+#   docker compose down -v      -> derruba e apaga os dados do tópico
+#
+# UI de inspeção (ver mensagens, tópicos, consumers):
+#   http://localhost:8080 (ou http://SEU_IP:8080 via rede)
+#
+# ------------------------------------------------------------
+# ACESSO EXTERNO (agentes/consumidores em OUTRA máquina)
+# ------------------------------------------------------------
+# MAESTRO_HOST controla o endereço que o Kafka anuncia aos
+# clientes (ver KAFKA_ADVERTISED_LISTENERS abaixo). Se não for
+# definida, cai em "localhost" - funciona perfeito para tudo rodando
+# na mesma máquina, mas máquinas remotas NÃO conseguem produzir/
+# consumir de verdade nesse caso (a conexão inicial até funciona,
+# mas o Kafka instrui o cliente remoto a reconectar em
+# "localhost:9092", que do ponto de vista dele é ele mesmo, não o
+# servidor - a mensagem simplesmente nunca chega).
+#
+# Os scripts subir_kafka.sh / subir_kafka.bat já resolvem isso
+# automaticamente. Se preferir definir manualmente (ex.: travar num
+# IP fixo reservado no roteador), exporte MAESTRO_HOST antes de
+# subir:
+#
+#   Linux/Mac:
+#     export MAESTRO_HOST=192.168.0.10
+#     docker compose up -d
+#
+#   Windows (PowerShell):
+#     $env:MAESTRO_HOST = "192.168.0.10"
+#     docker compose up -d
+#
+# Depois de mudar MAESTRO_HOST, é preciso reiniciar o Kafka para
+# aplicar (docker compose down && docker compose up -d) - o volume
+# kafka-data não é afetado, o histórico continua intacto.
+#
+# Lembre-se também de liberar a porta 9092 no firewall desta
+# máquina para conexões de entrada vindas da rede local.
+# ============================================================
+
+services:
+
+  kafka:
+    image: apache/kafka:3.7.0
+    container_name: maestro-kafka
+    restart: unless-stopped
+    ports:
+      # Porta usada pelo server.py e actionmanager.py rodando
+      # diretamente no host (fora do Docker), e por qualquer agente/
+      # gerador externo conectando pela rede.
+      - "9092:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+
+      # Listener interno (DOCKER, usado entre containers, ex: kafka-ui)
+      # e externo (PLAINTEXT, usado pelo host / seus scripts Python e
+      # por qualquer máquina remota).
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,DOCKER://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093
+      # MAESTRO_HOST controla o endereço anunciado no listener
+      # PLAINTEXT - é ISSO que decide se um cliente remoto consegue
+      # produzir/consumir de verdade (ver explicação completa no
+      # topo deste arquivo). Default "localhost" preserva o
+      # comportamento local de sempre.
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://${MAESTRO_HOST:-localhost}:9092,DOCKER://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,DOCKER:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # IMPORTANTE: usa o nome do serviço Docker ('kafka'), não
+      # 'localhost' nem MAESTRO_HOST. O quorum voter do KRaft precisa
+      # de um endereço consistente com a rede interna do Docker
+      # Compose; usar 'localhost' ou o IP externo aqui faz o processo
+      # interno de controller travar ao tentar se auto-referenciar, e
+      # a porta 9092 nunca chega a abrir de verdade (o container fica
+      # "up", mas o broker nunca termina de inicializar).
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: DOCKER
+
+      # Cluster de 1 nó -> replicação/partição mínimas.
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+
+      # Cria os tópicos do MAESTRO automaticamente na primeira
+      # publicação, caso ainda não existam.
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+
+      CLUSTER_ID: "TWFlc3Ryb0thZmthQ2x1c3Rlcg"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: maestro-kafka-ui
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: maestro
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+    depends_on:
+      - kafka
+
+volumes:
+  kafka-data:

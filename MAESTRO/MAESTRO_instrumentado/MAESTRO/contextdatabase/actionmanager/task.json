@@ -1,0 +1,12 @@
+{
+    "taskactions": [
+        {
+            "action": "replan",
+            "created_at_server": 1793934014.6170332,
+            "id_agent": 1,
+            "id_task": null,
+            "status": "Timeout na fase 'dispatch'. Agente esperado: 69. A\u00e7\u00e3o: ['say', 'Desculpe', 'n\u00e3o consigo ler a temperatura no momento', 'ent\u00e3o n\u00e3o posso verificar se ela est\u00e1 abaixo de 30 graus para desligar a televis\u00e3o.']",
+            "task_uid": "a1137eea-b224-4dfd-935d-8447b1d7259c"
+        }
+    ]
+}

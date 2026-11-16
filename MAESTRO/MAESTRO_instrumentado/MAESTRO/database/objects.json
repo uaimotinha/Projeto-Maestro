@@ -1,0 +1,275 @@
+{
+    "objects": [
+        {
+            "id": 2001,
+            "name": "sofa",
+            "localization": "living_room",
+            "pose": [
+                1.55,
+                0,
+                63,
+                180
+            ],
+            "in_front_pose": [
+                0.05,
+                0,
+                63,
+                180
+            ],
+            "local_places": [
+                {
+                    "place": "Coffee_maker_cup_placement",
+                    "occupied_by_id": 2038
+                },
+                {
+                    "place": "Coffee_maker_cup_placement_1",
+                    "occupied_by_id": 2
+                },
+                {
+                    "place": "Coffee_maker_cup_placement_2",
+                    "occupied_by_id": 38
+                },
+                {
+                    "place": "Coffee_maker_cup_placement_3",
+                    "occupied_by_id": 4
+                }
+            ],
+            "description": null,
+            "category": "furniture",
+            "movement_history": null,
+            "status": "inactive",
+            "on_top": null,
+            "resources": {
+                "movement": true,
+                "portable": false,
+                "interactions": null
+            }
+        },
+        {
+            "id": 2004,
+            "name": "cabinet_1",
+            "localization": "living_room",
+            "pose": [
+                19.41,
+                -0.53,
+                0
+            ],
+            "in_front_pose": [
+                20.31,
+                -0.53,
+                0
+            ],
+            "local_places": [
+                {
+                    "place": "Coffee_maker_cup_placement",
+                    "occupied_by_id": 2038
+                }
+            ],
+            "description": null,
+            "category": "furniture",
+            "movement_history": null,
+            "status": "active",
+            "on_top": "cabinet_1",
+            "resources": {
+                "movement": true,
+                "portable": false,
+                "interactions": null
+            }
+        },
+        {
+            "id": 2005,
+            "name": "cabinet_2",
+            "localization": "kitchen",
+            "pose": [
+                21.11,
+                -4.0,
+                0
+            ],
+            "in_front_pose": [
+                21.11,
+                -3.1,
+                0
+            ],
+            "local_places": [
+                {
+                    "place": "Coffee_maker_cup_placement",
+                    "occupied_by_id": 2038
+                }
+            ],
+            "description": null,
+            "category": "furniture",
+            "movement_history": null,
+            "status": "active",
+            "on_top": "cabinet_2",
+            "resources": {
+                "movement": true,
+                "portable": false,
+                "interactions": null
+            }
+        },
+        {
+            "id": 2007,
+            "name": "refrigerator",
+            "localization": "kitchen",
+            "pose": [
+                -1.64,
+                5.15,
+                180
+            ],
+            "in_front_pose": [
+                -0.64,
+                5.15,
+                180
+            ],
+            "local_places": [
+                {
+                    "place": "Coffee_maker_cup_placement",
+                    "occupied_by_id": 2038
+                }
+            ],
+            "description": null,
+            "category": "home_appliances",
+            "movement_history": null,
+            "status": "active",
+            "on_top": "cabinet_1",
+            "resources": {
+                "movement": true,
+                "portable": false,
+                "interactions": null
+            }
+        },
+        {
+            "id": 2008,
+            "name": "water_dispenser",
+            "localization": "kitchen",
+            "pose": [
+                1.36,
+                5.32,
+                0
+            ],
+            "in_front_pose": [
+                1.36,
+                5.32,
+                0
+            ],
+            "local_places": [
+                {
+                    "place": "Coffee_maker_cup_placement",
+                    "occupied_by_id": 2038
+                }
+            ],
+            "description": null,
+            "category": "home_appliances",
+            "movement_history": null,
+            "status": "active",
+            "on_top": "cabinet_1",
+            "resources": {
+                "movement": true,
+                "portable": false,
+                "interactions": null
+            }
+        },
+        {
+            "id": 2009,
+            "name": "bed",
+            "localization": "bedroom",
+            "pose": [
+                23.75,
+                -6.0,
+                0
+            ],
+            "in_front_pose": [
+                22.85,
+                -6.0,
+                0
+            ],
+            "local_places": [
+                {
+                    "place": "Coffee_maker_cup_placement",
+                    "occupied_by_id": 2038
+                }
+            ],
+            "description": null,
+            "category": "furniture",
+            "movement_history": null,
+            "status": "inactive",
+            "on_top": "cabinet_1",
+            "resources": {
+                "movement": true,
+                "portable": false,
+                "interactions": null
+            }
+        },
+        {
+            "id": 2010,
+            "name": "microwave",
+            "localization": "kicthen",
+            "pose": [
+                19.68,
+                -1.02,
+                0
+            ],
+            "in_front_pose": [
+                20.58,
+                -1.02,
+                0
+            ],
+            "local_places": [
+                {
+                    "place": "Coffee_maker_cup_placement",
+                    "occupied_by_id": 2038
+                }
+            ],
+            "description": null,
+            "category": "home_appliances",
+            "movement_history": null,
+            "status": "active",
+            "on_top": "cabinet_1",
+            "resources": {
+                "movement": true,
+                "portable": false,
+                "interactions": null
+            }
+        },
+        {
+            "id": 2011,
+            "name": "dispenser",
+            "localization": "bedroom",
+            "pose": [
+                2,
+                1.81,
+                -90
+            ],
+            "in_front_pose": [
+                2,
+                1.81,
+                -90
+            ],
+            "local_places": [
+                {
+                    "place": "Coffee_maker_cup_placement",
+                    "occupied_by_id": 2038
+                }
+            ],
+            "description": null,
+            "category": "furniture",
+            "movement_history": null,
+            "status": "active",
+            "on_top": "cabinet_1",
+            "resources": {
+                "movement": true,
+                "portable": false,
+                "interactions": [
+                    "green gummy bear",
+                    "red gummy bear",
+                    "yellow gummy bear"
+                ],
+                "supported_interactions": [
+                    "green gummy bear",
+                    "red gummy bear",
+                    "yellow gummy bear"
+                ]
+            }
+        }
+    ]
+}

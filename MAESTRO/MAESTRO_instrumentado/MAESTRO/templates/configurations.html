@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARISE - Configurations</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+    <style>
+        body, html { height: 100%; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; color: #333; }
+        
+        .main-content { padding: 20px; max-width: 1400px; margin: auto; min-height: calc(100vh - 150px); }
+        
+        /* Grid de Configurações */
+        .config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 25px; margin-top: 20px; }
+        .config-card { border: 1px solid #ddd; padding: 20px; border-radius: 10px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+        .full-width { grid-column: 1 / -1; }
+        
+        h2 { margin: 0 0 15px 0; padding-bottom: 10px; border-bottom: 2px solid #007bff; color: #007bff; font-size: 1.2em; display: flex; align-items: center; gap: 10px; }
+
+        /* Estilos de Visualização de Dados */
+        .data-display { 
+            background: #1a202c; color: #63b3ed; padding: 12px; border-radius: 6px; 
+            font-family: 'Consolas', monospace; font-size: 12px; height: 150px; overflow-y: auto; border: 1px solid #2d3748; 
+        }
+        
+        /* Tabela Estilizada */
+        table { width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 13px; }
+        th { background-color: #f8f9fa; color: #007bff; text-align: left; padding: 10px; border-bottom: 2px solid #dee2e6; }
+        td { padding: 10px; border-bottom: 1px solid #eee; }
+
+        /* Formulários e Inputs */
+        .input-group { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; }
+        .input-group label { font-size: 12px; font-weight: bold; color: #666; width: 120px; }
+        input[type="text"] { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; }
+        
+        /* Botões */
+        button { cursor: pointer; padding: 8px 16px; border: none; border-radius: 5px; font-weight: bold; transition: 0.3s; background-color: #007bff; color: white; }
+        button:hover { background-color: #0056b3; }
+        .btn-voltar { display: block; width: fit-content; margin: 30px auto; text-decoration: none; color: #4a5568; font-weight: bold; }
+
+        /* Rodapé Institucional */
+        .footer { width: 100%; background: #fff; margin-top: 40px; padding-bottom: 20px; }
+        hr { border: 0; height: 1px; background-color: #ddd; margin-bottom: 20px; }
+        .footer-content { display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap; }
+        .footer-image { width: 150px; height: auto; }
+        .larger-image { width: 220px; height: auto; }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <h1>ARISE - Configurations & Monitoring</h1>
+
+        <div class="config-grid">
+            
+            <div class="config-card full-width">
+                <h2>⚙️ Runtime Modifications</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                    <div class="input-group" style="flex: 1; min-width: 300px;">
+                        <label for="newAgentId">New Agent ID:</label>
+                        <input type="text" id="newAgentId" placeholder="ID do agente alvo">
+                        <button onclick="modifyAgentId()">Update Agent</button>
+                    </div>
+                    <div class="input-group" style="flex: 1; min-width: 300px;">
+                        <label for="newTaskStatus">Task Status:</label>
+                        <select id="newTaskStatus">
+                            <option value="">Selecione o status</option>
+                            <option value="busy">busy</option>
+                            <option value="success">success</option>
+                            <option value="error">error</option>
+                            <option value="interruption">interruption</option>
+                        </select>
+                        <button onclick="modifyTaskStatus()">Update Status</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="config-card full-width">
+                <h2>📋 Active Task Actions</h2>
+                <div id="task-actions-table">
+                    <p style="color: #999;">Carregando tabela de tarefas...</p>
+                </div>
+            </div>
+
+            <div class="config-card">
+                <h2>💬 Message Buffer</h2>
+                <div id="messages" class="data-display">Aguardando mensagens...</div>
+            </div>
+
+            <div class="config-card">
+                <h2>🔊 Speech Synthesizer Status</h2>
+                <div id="speech" class="data-display">Aguardando dados...</div>
+            </div>
+
+            <div class="config-card">
+                <h2>👁️ Vision Perception Stream</h2>
+                <div id="vision" class="data-display">Aguardando dados...</div>
+            </div>
+
+        </div>
+
+        <a href="/" class="btn-voltar">← Return to Home Page</a>
+    </div>
+
+    <div class="footer">
+        <hr>
+        <div class="footer-content">
+            <img src="/static/adrolab.jpg" alt="ADROLAB" class="larger-image">
+            <img src="/static/feec.png" alt="FEEC" class="footer-image">
+            <img src="/static/unicamp.jpg" alt="UNICAMP" class="footer-image">
+        </div>
+    </div>
+
+    <script>
+        // Funções de Carregamento
+        function carregarTaskActions() {
+            fetch('/taskactions')
+                .then(res => res.json())
+                .then(data => {
+                    const actions = data.taskactions || [];
+                    let html = `<table>
+                        <thead>
+                            <tr><th>ID Task</th><th>ID Agent</th><th>Action</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>`;
+                    actions.forEach(a => {
+                        html += `<tr>
+                            <td>${a.id_task}</td>
+                            <td>${a.id_agent}</td>
+                            <td>${a.action}</td>
+                            <td><span style="color: ${['busy', 'success', 'finished'].includes(a.status) ? '#38a169' : '#e53e3e'}">${a.status}</span></td>
+                        </tr>`;
+                    });
+                    html += `</tbody></table>`;
+                    document.getElementById('task-actions-table').innerHTML = html;
+                })
+                .catch(e => console.error('Error TaskActions:', e));
+        }
+
+        function carregarData(endpoint, elementId) {
+            fetch(endpoint)
+                .then(res => res.headers.get('content-type').includes('json') ? res.json() : res.text())
+                .then(data => {
+                    const el = document.getElementById(elementId);
+                    el.textContent = typeof data === 'object' ? JSON.stringify(data, null, 2) : data;
+                })
+                .catch(e => console.error(`Error ${endpoint}:`, e));
+        }
+
+        // Funções de Modificação (PUT)
+        async function modifyAgentId() {
+            const id = document.getElementById('newAgentId').value;
+            if(!id) return alert('Enter Agent ID');
+            const res = await fetch('/taskactions/agent', {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ id_agent: id })
+            });
+            if(res.ok) carregarTaskActions();
+        }
+
+        async function modifyTaskStatus() {
+            const status = document.getElementById('newTaskStatus').value;
+            if (!status) return alert('Selecione um status.');
+
+            try {
+                const atual = await fetch('/taskactions', {cache: 'no-store'});
+                if (!atual.ok) throw new Error(`Falha ao consultar a tarefa atual (HTTP ${atual.status}).`);
+                const dados = await atual.json();
+                const tarefa = (dados.taskactions || [])[0];
+                if (!tarefa || !tarefa.task_uid || tarefa.id_agent == null) {
+                    throw new Error('Não há tarefa atual com task_uid e id_agent.');
+                }
+                if (tarefa.status === 'finished') {
+                    throw new Error('A lista já terminou. Aguarde a próxima tarefa.');
+                }
+
+                const res = await fetch('/taskactions/status', {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        status: status,
+                        task_uid: tarefa.task_uid,
+                        id_agent: tarefa.id_agent,
+                        id_task: tarefa.id_task
+                    })
+                });
+                const resposta = await res.json();
+                if (!res.ok) {
+                    throw new Error(resposta.error || `HTTP ${res.status}`);
+                }
+                carregarTaskActions();
+            } catch (erro) {
+                alert(`Status não atualizado: ${erro.message}`);
+            }
+        }
+
+        // Init e Loop
+        function updateAll() {
+            carregarTaskActions();
+             // Desativado temporariamente para testes de baseline REST.
+            // Essas consultas geravam polling desnecessário no servidor.
+            // carregarData('/message', 'messages');
+             // carregarData('/speak', 'speech');
+            // carregarData('/vision', 'vision');
+        }
+
+        window.onload = updateAll;
+        setInterval(updateAll, 3000);
+    </script>
+</body>
+</html>

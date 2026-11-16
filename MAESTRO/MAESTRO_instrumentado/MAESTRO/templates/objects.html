@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARISE - Gestão de Objetos</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+    <style>
+        body, html { height: 100%; margin: 0; display: flex; flex-direction: column; font-family: Arial, sans-serif; background-color: #ffffff; }
+        
+        .main-content { flex: 1; padding: 20px; display: flex; flex-direction: column; }
+        
+        h1 { margin-top: 0; }
+
+        /* Barra de Busca */
+        .search-container { margin-bottom: 15px; }
+        .search-bar { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+
+        /* Tabela */
+        table { width: 100%; border-collapse: collapse; background: white; margin-bottom: 10px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; font-size: 12px; }
+        th { background-color: #f2f2f2; font-weight: bold; }
+
+        /* Estilo para coordenadas */
+        .coord-pill { 
+            background: #f1f3f5; 
+            padding: 2px 6px; 
+            border-radius: 10px; 
+            font-family: monospace; 
+            font-size: 11px; 
+            border: 1px solid #dee2e6;
+        }
+
+        /* Menu de Configuração Horizontal */
+        .settings-panel { 
+            background: #f1f3f5; 
+            padding: 15px; 
+            border-radius: 6px; 
+            display: flex; 
+            flex-wrap: wrap;
+            align-items: center; 
+            gap: 10px; 
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .settings-panel input, .settings-panel select { padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+        .btn-update { padding: 7px 15px; background: #333; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-update:hover { background: #000; }
+
+        /* Botão Voltar */
+        .btn-voltar { 
+            display: block; 
+            width: fit-content; 
+            margin: 20px auto; 
+            text-align: center; 
+            text-decoration: none; 
+            color: #000000; 
+            font-weight: bold; 
+        }
+
+        .footer { text-align: center; padding: 20px 0; width: 100%; }
+        .footer-content { display: flex; justify-content: center; align-items: center; gap: 30px; }
+        .footer img { height: 40px; }
+        hr { border: none; background-color: #ccc; height: 1px; width: 100%; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="main-content">
+        <h1>Gestão de Objetos</h1>
+
+        <div class="search-container">
+            <input type="text" id="objSearch" class="search-bar" placeholder="Filtrar por ID, Nome ou Localização..." onkeyup="filtrarObjetos()">
+        </div>
+        
+        <table id="objects-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Localização</th>
+                    <th>Pose [X, Y, θ]</th>
+                    <th>Front Pose</th>
+                    <th>On Top</th>
+                    <th>Movimento</th>
+                    <th>Portátil</th>
+                    <th>Interações</th>
+                </tr>
+            </thead>
+            <tbody id="objects-body"></tbody>
+        </table>
+
+        <div class="settings-panel">
+            <strong>⚙️ Atualizar Objeto:</strong>
+            <select id="sel-obj" onchange="carregarValoresAtuais()"></select>
+            
+            <input type="text" id="in-loc" placeholder="Localização" style="width: 110px;">
+            
+            <span>Pose:</span>
+            <input type="number" step="0.1" id="in-px" placeholder="X" style="width: 55px;">
+            <input type="number" step="0.1" id="in-py" placeholder="Y" style="width: 55px;">
+            <input type="number" step="0.1" id="in-pth" placeholder="θ" style="width: 55px;">
+
+            <span>Front:</span>
+            <input type="number" step="0.1" id="in-fx" placeholder="X" style="width: 55px;">
+            <input type="number" step="0.1" id="in-fy" placeholder="Y" style="width: 55px;">
+            
+            <button class="btn-update" onclick="submitUpdate()">Atualizar</button>
+        </div>
+
+        <a href="/" class="btn-voltar">Return to home page</a>
+    </div>
+
+    <div class="footer">
+        <hr>
+        <div class="footer-content">
+            <img src="/static/adrolab.jpg" alt="ADROLAB">
+            <img src="/static/feec.png" alt="FEEC">
+            <img src="/static/unicamp.jpg" alt="UNICAMP">
+        </div>
+    </div>
+
+    <script>
+        let rawObjects = [];
+
+        async function fetchObjetos() {
+            try {
+                const response = await fetch('/objects');
+                const json = await response.json();
+                rawObjects = json.objects || [];
+                renderizarTabela(rawObjects);
+            } catch (err) { console.error("Erro ao carregar objetos:", err); }
+        }
+
+        function renderizarTabela(lista) {
+            const tbody = document.getElementById('objects-body');
+            const select = document.getElementById('sel-obj');
+            tbody.innerHTML = '';
+            select.innerHTML = '<option value="">Selecionar Objeto...</option>';
+
+            lista.forEach(o => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${o.id}</td>
+                        <td><strong>${o.name}</strong></td>
+                        <td><span class="coord-pill">${o.localization || '-'}</span></td>
+                        <td><span class="coord-pill">${o.pose ? o.pose.join(', ') : '-'}</span></td>
+                        <td><span class="coord-pill">${o.in_front_pose ? o.in_front_pose.join(', ') : '-'}</span></td>
+                        <td>${o.on_top || '-'}</td>
+                        <td>${o.resources.movement ? '✅' : '❌'}</td>
+                        <td>${o.resources.portable ? '✅' : '❌'}</td>
+                        <td>${o.resources.interactions || '-'}</td>
+                    </tr>
+                `;
+                select.innerHTML += `<option value="${o.id}">${o.name} (${o.id})</option>`;
+            });
+        }
+
+        function filtrarObjetos() {
+            const term = document.getElementById('objSearch').value.toLowerCase();
+            const filtrados = rawObjects.filter(o => 
+                o.id.toString().includes(term) || 
+                o.name.toLowerCase().includes(term) ||
+                (o.localization && o.localization.toLowerCase().includes(term))
+            );
+            renderizarTabela(filtrados);
+        }
+
+        function carregarValoresAtuais() {
+            const id = document.getElementById('sel-obj').value;
+            const obj = rawObjects.find(o => o.id == id);
+            if (obj) {
+                document.getElementById('in-loc').value = obj.localization || '';
+                document.getElementById('in-px').value = obj.pose ? obj.pose[0] : 0;
+                document.getElementById('in-py').value = obj.pose ? obj.pose[1] : 0;
+                document.getElementById('in-pth').value = obj.pose ? obj.pose[2] : 0;
+                document.getElementById('in-fx').value = obj.in_front_pose ? obj.in_front_pose[0] : 0;
+                document.getElementById('in-fy').value = obj.in_front_pose ? obj.in_front_pose[1] : 0;
+            }
+        }
+
+        async function submitUpdate() {
+            const id = document.getElementById('sel-obj').value;
+            if (!id) return alert("Selecione um objeto!");
+
+            const body = {
+                localization: document.getElementById('in-loc').value,
+                pose: [
+                    parseFloat(document.getElementById('in-px').value || 0),
+                    parseFloat(document.getElementById('in-py').value || 0),
+                    parseFloat(document.getElementById('in-pth').value || 0)
+                ],
+                in_front_pose: [
+                    parseFloat(document.getElementById('in-fx').value || 0),
+                    parseFloat(document.getElementById('in-fy').value || 0)
+                ]
+            };
+
+            const res = await fetch(`/objects/${id}`, {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(body)
+            });
+
+            if(res.ok) { 
+                alert("Objeto atualizado com sucesso!"); 
+                fetchObjetos(); 
+            } else {
+                alert("Erro ao atualizar objeto.");
+            }
+        }
+
+        window.onload = fetchObjetos;
+    </script>
+</body>
+</html>

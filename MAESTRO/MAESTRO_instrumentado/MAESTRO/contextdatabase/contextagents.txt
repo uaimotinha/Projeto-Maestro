@@ -1,0 +1,7 @@
+{"id": 90, "name": "professor eric rohmer", "pose": [23.75, -2.67, 180], "current_room": "living_room"}
+{"id": 36, "name": "student felipe mota", "pose": [20.1, -1.0475, 0], "current_room": "kitchen"}
+{"id": 37, "name": "student Ervin Bolivar", "pose": [20.1, -1.0475, 0], "current_room": "kitchen"}
+{"id": 68, "name": "r1 p3dx sam", "pose": [22.44, -2.9170000000000003, 0.0], "current_room": "living room"}
+{"id": 13, "name": "i1 smartcam 1", "pose": [19.56, -2.77, 0], "current_room": "living_room"}
+{"id": 16, "name": "r2 kinova robotic_arm", "pose": [19.77, -4.37, 0], "current_room": "living_room"}
+{"id": 17, "name": "i2 google_assistant voz", "pose": [19.77, -4.37, 0], "current_room": "living_room"}

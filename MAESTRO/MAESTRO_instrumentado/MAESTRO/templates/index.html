@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARISE PROJECT</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+    <style>
+        /* Estilo para o corpo e contêiner principal */
+        body, html {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1; /* O conteúdo principal ocupará o espaço disponível */
+        }
+
+        /* Estilo para o cabeçalho */
+        .header {
+            background-color: #f2f2f2; /* Cor de fundo do cabeçalho */
+            padding: 5px; /* Espaçamento interno */
+            text-align: center; /* Alinhamento do texto */
+        }
+
+        /* Estilo para a linha de divisão */
+        hr {
+            border: none; /* Remove a borda padrão */
+            background-color: #ccc; /* Define a cor de fundo cinza */
+            height: 1px; /* Define a altura da linha horizontal */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Adiciona sombra */
+            width: 100%; /* Faz com que a linha ocupe 100% da largura do rodapé */
+            margin: 0; /* Remove a margem */
+        }
+
+        /* Estilo para a imagem */
+        .footer-image {
+            width: 180px; /* Define a largura desejada da imagem */
+            height: auto; /* Mantém a proporção original da imagem */
+            margin: 0 20px; /* Espaçamento lateral */
+        }
+
+        .larger-image {
+            width: 250px; /* Define a largura da primeira imagem */
+            height: auto; /* Permite que a altura da primeira imagem seja ajustada proporcionalmente */
+            margin: 0 20px; /* Espaçamento lateral */
+        }
+
+        /* Estilo para o rodapé */
+        .footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <!-- Cabeçalho -->
+        <div class="header">
+            <strong>Arise Project developed by the AdRoLab Laboratory at UNICAMP, supervised by Professor Eric Rohmer</strong>
+        </div>
+        <img src="/static/arise.png" alt="Logo Arise" class="logo-arise">
+        <ul>
+            <li><a href="/agentshtml" class="a1"> Agents</a></li>
+            <li><a href="/roomshtml" class="a2">Rooms</a></li>
+            <li><a href="/objectshtml" class="a3">Objects</a></li>
+            <li><a href="/actionshtml" class="a4">Action Plan</a></li>
+        </ul>
+        <ul>
+            <li><a href="configurations" class="btn-superior">Configurations</a></li>
+            <li><a href="/control" class="btn-superior">Control Center</a></li>
+        </ul>
+    </div>
+    
+    <!-- Rodapé com a linha de divisão e imagens -->
+    <div class="footer">
+        <hr> <!-- Linha de divisão -->
+        <div class="footer-content">
+            <img src="/static/adrolab.jpg" alt="ADROLAB" class="larger-image">
+            <img src="/static/feec.png" alt="FEEC" class="footer-image">
+            <img src="/static/unicamp.jpg" alt="UNICAMP" class="footer-image">
+        </div>
+    </div>
+</body>
+</html>
+

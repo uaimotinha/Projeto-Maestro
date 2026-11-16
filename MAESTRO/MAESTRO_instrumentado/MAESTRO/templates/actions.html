@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action Plan</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css"> <!-- Link para o arquivo CSS externo -->
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Garante que o corpo ocupe pelo menos a altura total da viewport */
+            margin: 0;
+            font-family: Arial, sans-serif; /* Escolha uma fonte adequada */
+            background-color: #ffffff; /* Cor de fundo do corpo da página */
+        }
+
+        .main-content {
+            flex: 1; /* Ocupa todo o espaço disponível */
+            padding: 20px; /* Espaçamento interno */
+            overflow-y: auto; /* Adiciona scroll vertical se necessário */
+        }
+
+        h1 {
+            margin-top: 0; /* Remove o espaço superior do título */
+        }
+
+        .btn-voltar {
+            display: block;
+            margin-top: 10px; /* Espaçamento superior */
+            text-align: center; /* Alinha o texto ao centro */
+        }
+
+        .sub-content {
+            display: flex;
+            width: 100%;
+            flex-grow: 1; /* Permite que a div cresça conforme o conteúdo */
+        }
+        .divisao {
+            background-color: #f0f0f0; /* Cor de fundo */
+            display: inline-block; /* Ajusta a altura ao conteúdo */
+            padding: 0; /* Remove padding */
+            margin: 0; /* Remove margem */
+            text-align: center; /* Centraliza o texto dentro da div */
+        }
+        
+        .divisao h2 {
+            margin: 0; /* Remove margem padrão */
+            padding: 5px; /* Ajuste o padding conforme necessário */
+        }
+        
+        .sub-content-left, .sub-content-right {
+            padding: 20px; /* Espaçamento interno */
+            box-sizing: border-box; /* Inclui padding no tamanho total */
+        }
+
+        .sub-content-left {
+            flex: 70%; /* Ocupa 70% do espaço */
+            background-color: #ffffff; /* Cor de fundo */
+        }
+
+        .sub-content-right {
+            flex: 30%; /* Ocupa 30% do espaço */
+            background-color: #ffffff; /* Cor de fundo */
+        }
+
+        .footer {
+            background-color: white; /* Cor de fundo do rodapé */
+            padding: 10px 0; /* Espaçamento interno */
+            text-align: center; /* Alinha o conteúdo ao centro */
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: auto; /* Garante que o rodapé fique na parte inferior da página */
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .footer-image {
+            width: 180px; /* Largura da imagem */
+            height: auto; /* Altura automática */
+            margin: 0 10px; /* Espaçamento lateral */
+        }
+
+        .larger-image {
+            width: 250px; /* Largura da primeira imagem */
+            height: auto; /* Altura automática */
+            margin: 0 10px; /* Espaçamento lateral */
+        }
+
+        .footer hr {
+            width: 100%; /* Largura total da linha */
+            border: none; /* Remove a borda */
+            height: 1px; /* Altura da linha */
+            background-color: #ccc; /* Cor da linha */
+            margin: 10px 0; /* Espaçamento ao redor da linha */
+        }
+
+        /* Estilo para a linha destacada */
+        .highlight {
+            background-color: yellow; /* Escolha a cor que desejar para o destaque */
+        }
+        .highlight-true {
+            background-color: lightgreen; /* Destaque verde claro para verificação true */
+        }
+        
+        .highlight-false {
+            background-color: lightcoral; /* Destaque vermelho claro para verificação false */
+        }
+        /*Blink*/
+        @keyframes blinker {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .blinker {
+            animation: blinker 1s linear infinite;
+        }     
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <h1>Current Action Plan</h1>
+        <div id="actions-container">
+            <!-- A tabela será inserida aqui -->
+        </div>
+    </div>
+    <div class="divisao"><h2>Monitoring</h2></div>
+    <div class="sub-content">       
+        <div class="sub-content-left" id="sub-content-left">
+            <h2>LLM Reasoning</h2>
+             <div id="raciocinio"><!-- Conteúdo do raciocínio aqui --></div>
+             <p><b><span class="blinker" id="blinker-status">Reasoning Operation</span></b></p>
+        </div>
+        <div class="sub-content-right" id="sub-content-right">
+            <h2>Camera Views</h2>
+            <div id="gummy"><!-- Conteúdo do gummy bear aqui --></div>
+            <div id="aruco"><!--Conteúdo da visão do aruco--></div>
+        </div>
+    </div>
+    <div><a href="/" class="btn-voltar">Return to home page</a></div>
+    <div class="footer">
+        <hr> <!-- Linha de divisão -->
+        <div class="footer-content">
+            <img src="/static/adrolab.jpg" alt="ADROLAB" class="larger-image">
+            <img src="/static/feec.png" alt="FEEC" class="footer-image">
+            <img src="/static/unicamp.jpg" alt="UNICAMP" class="footer-image">
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='scripts/actions.js') }}"></script>
+</body>
+</html>

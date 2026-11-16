@@ -1,0 +1,31 @@
+# ============================================================
+# Dependências do SERVIDOR MAESTRO
+# ============================================================
+
+# Servidor REST
+flask
+waitress
+schedule
+
+# Cliente REST (actionmanager.py, client.py)
+requests
+
+# Barramento de eventos (Kafka) - ver eventbus.py
+# Fixado em >=3 porque a série 2.0.x do kafka-python tem um bug
+# de empacotamento (kafka.vendor.six) que quebra em Python 3.12+.
+kafka-python>=3.0.0,<4.0.0
+
+# Bot do Telegram (interface humana natural) - ver telegram_bot.py
+python-telegram-bot>=20.0
+# A transcrição de mensagens de voz usa a API HTTP da OpenAI
+# diretamente via 'requests' (já listado acima) - não precisa de
+# um pacote cliente da OpenAI à parte.
+
+# Produtor via microfone (teste de voz real) - ver microfone_produtor.py
+SpeechRecognition
+pyaudio
+# No Windows, se 'pip install pyaudio' falhar, tente:
+#   pip install pipwin
+#   pipwin install pyaudio
+
+psutil>=5.9

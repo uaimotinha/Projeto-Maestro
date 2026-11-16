@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>ARISE - Universal Control Center</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+    <style>
+        body, html { height: 100%; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; color: #333; }
+        .main-content { padding: 20px; max-width: 1400px; margin: auto; }
+        
+        .control-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 25px; }
+        .control-card { border: 1px solid #ddd; padding: 20px; border-radius: 10px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .full-width { grid-column: 1 / -1; }
+        
+        h3 { margin: 0 0 15px 0; padding-bottom: 10px; border-bottom: 2px solid #007bff; color: #007bff; font-size: 1.2em; }
+
+        /* Estilo dos Formulários */
+        .form-section { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px; background: #fafafa; padding: 15px; border-radius: 6px; border: 1px solid #eee; }
+        .form-section h4 { grid-column: 1 / -1; margin: 8px 0 4px 0; font-size: 0.8em; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .input-group { display: flex; flex-direction: column; gap: 5px; }
+        label { font-size: 11px; font-weight: 700; color: #666; }
+        input, select { padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; transition: border 0.3s; }
+        input:focus { border-color: #007bff; outline: none; }
+        
+        /* Seção de Exclusão Separada */
+        .delete-zone { margin-top: 20px; padding: 15px; background-color: #fff5f5; border: 1px dashed #feb2b2; border-radius: 6px; }
+        .delete-zone h4 { margin: 0 0 10px 0; color: #c53030; font-size: 0.9em; }
+
+        /* Botões */
+        button { cursor: pointer; padding: 10px 16px; border: none; border-radius: 5px; font-weight: bold; transition: 0.3s; font-size: 13px; }
+        .btn-add { background-color: #38a169; color: white; width: 100%; margin-top: 10px; }
+        .btn-add:hover { background-color: #2f855a; }
+        .btn-del { background-color: #e53e3e; color: white; width: 100%; }
+        .btn-del:hover { background-color: #c53030; }
+        .btn-msg { background-color: #3182ce; color: white; white-space: nowrap; }
+
+        .result-box { background: #1a202c; color: #63b3ed; padding: 12px; border-radius: 6px; font-family: 'Consolas', monospace; font-size: 12px; height: 150px; overflow-y: auto; margin-top: 10px; border: 1px solid #2d3748; }
+
+        .btn-voltar { display: block; width: fit-content; margin: 30px auto; text-decoration: none; color: #4a5568; font-weight: bold; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <h1>ARISE - Universal Control Center</h1>
+
+        <div class="control-grid">
+            
+            <div class="control-card full-width">
+                <h3>✉️ External Communication</h3>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="teleMsg" style="flex: 1;" placeholder="Digite o comando ou mensagem para o Telegram...">
+                    <button class="btn-msg" onclick="sendTelegram()">Send to Telegram</button>
+                </div>
+            </div>
+
+            <div class="control-card">
+                <h3>🤖 Agente (Inserir)</h3>
+                <div class="form-section">
+                    <h4>Identificação e Local</h4>
+                    <div class="input-group"><label>ID</label><input type="number" id="ag-id"></div>
+                    <div class="input-group"><label>Prefixo</label><input type="text" id="ag-pre" placeholder="Ex: Dr."></div>
+                    <div class="input-group"><label>Nome</label><input type="text" id="ag-name"></div>
+                    <div class="input-group"><label>Sala Atual</label><input type="text" id="ag-room"></div>
+                    <div class="input-group"><label>Pose [X, Y, θ]</label><input type="text" id="ag-pose" placeholder="0, 0, 0"></div>
+                    <div class="input-group"><label>Telegram ID</label><input type="text" id="ag-telid"></div>
+                    <div class="input-group"><label>Tipo</label><input type="text" id="ag-type"></div>
+                    <div class="input-group"><label>Virtual?</label><select id="ag-virt"><option value="true">Sim</option><option value="false">Não</option></select></div>
+                    
+                    <h4>Capacidades (%)</h4>
+                    <div class="input-group"><label>🗣️ Fala</label><input type="number" id="ag-c1" value="100"></div>
+                    <div class="input-group"><label>👂 Audição</label><input type="number" id="ag-c2" value="100"></div>
+                    <div class="input-group"><label>👁️ Visão</label><input type="number" id="ag-c3" value="100"></div>
+                    <div class="input-group"><label>🦾 Braço</label><input type="number" id="ag-c4" value="0"></div>
+                    <div class="input-group"><label>🚜 Move</label><input type="number" id="ag-c5" value="100"></div>
+                    <div class="input-group"><label>🧠 Perceção</label><input type="number" id="ag-c6" value="100"></div>
+                    
+                    <button class="btn-add" onclick="createAgent()">Registrar Agente</button>
+                </div>
+                
+                <div class="delete-zone">
+                    <h4>⚠️ Excluir Agente</h4>
+                    <div class="input-group">
+                        <input type="number" id="del-ag-id" placeholder="ID do Agente">
+                        <button class="btn-del" onclick="deleteEntity('agents', 'del-ag-id')">Remover Permanentemente</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-card">
+                <h3>📦 Objeto (Inserir)</h3>
+                <div class="form-section">
+                    <h4>Propriedades</h4>
+                    <div class="input-group"><label>ID</label><input type="number" id="obj-id"></div>
+                    <div class="input-group"><label>Nome</label><input type="text" id="obj-name"></div>
+                    <div class="input-group"><label>Localização (Sala)</label><input type="text" id="obj-loc"></div>
+                    <div class="input-group"><label>Em cima de (ID)</label><input type="text" id="obj-top" placeholder="ID do móvel/objeto"></div>
+                    <div class="input-group"><label>Pose [X, Y, θ]</label><input type="text" id="obj-pose" placeholder="0, 0, 0"></div>
+                    <div class="input-group"><label>Front Pose [X, Y]</label><input type="text" id="obj-fpose" placeholder="0, 0"></div>
+
+                    <h4>Recursos</h4>
+                    <div class="input-group"><label>Portátil?</label><select id="obj-port"><option value="true">Sim</option><option value="false">Não</option></select></div>
+                    <div class="input-group"><label>Tem Movimento?</label><select id="obj-move"><option value="false">Não</option><option value="true">Sim</option></select></div>
+                    <div class="input-group" style="grid-column: 1 / -1;"><label>Interações (separadas por vírgula)</label><input type="text" id="obj-int" placeholder="pick, look, use"></div>
+
+                    <button class="btn-add" onclick="createObject()">Registrar Objeto</button>
+                </div>
+
+                <div class="delete-zone">
+                    <h4>⚠️ Excluir Objeto</h4>
+                    <div class="input-group">
+                        <input type="number" id="del-obj-id" placeholder="ID do Objeto">
+                        <button class="btn-del" onclick="deleteEntity('objects', 'del-obj-id')">Remover Permanentemente</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-card">
+                <h3>🏠 Sala (Inserir)</h3>
+                <div class="form-section">
+                    <h4>Geometria</h4>
+                    <div class="input-group"><label>ID</label><input type="number" id="room-id"></div>
+                    <div class="input-group"><label>Nome da Sala</label><input type="text" id="room-name"></div>
+                    <div class="input-group"><label>Frame Local [x,y,z,w]</label><input type="text" id="room-frame" placeholder="0,0,0,1"></div>
+                    <div class="input-group"><label>Centro [X, Y]</label><input type="text" id="room-center" placeholder="0,0"></div>
+                    
+                    <h4>Topologia</h4>
+                    <div class="input-group"><label>Conexões (IDs)</label><input type="text" id="room-conn" placeholder="1, 4, 5"></div>
+                    <div class="input-group"><label>Portas (IDs)</label><input type="text" id="room-doors" placeholder="10, 11"></div>
+                    
+                    <div class="input-group" style="grid-column: 1 / -1;"><label>Polígono de Área (JSON)</label><input type="text" id="room-area" placeholder="[[0,0], [5,0], [5,5], [0,5]]"></div>
+                    
+                    <button class="btn-add" onclick="createRoom()">Registrar Sala</button>
+                </div>
+
+                <div class="delete-zone">
+                    <h4>⚠️ Excluir Sala</h4>
+                    <div class="input-group">
+                        <input type="number" id="del-room-id" placeholder="ID da Sala">
+                        <button class="btn-del" onclick="deleteEntity('rooms', 'del-room-id')">Remover Permanentemente</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-card">
+                <h3>🖥️ System Console</h3>
+                <div id="console-out" class="result-box">> Terminal ARISE inicializado...</div>
+                <button style="margin-top: 10px; background: #4a5568; color: white; width: 100%;" onclick="document.getElementById('console-out').innerHTML='> Console limpo.'">Limpar Log</button>
+            </div>
+
+        </div>
+
+        <a href="/" class="btn-voltar">Return to home page</a>
+    </div>
+
+    <script>
+        const log = (msg, isError = false) => {
+            const out = document.getElementById('console-out');
+            const time = new Date().toLocaleTimeString();
+            out.innerHTML = `<span style="color: ${isError ? '#fc8181' : '#68d391'}">[${time}] ${isError ? 'ERR' : 'OK'}</span>: ${msg}<br>` + out.innerHTML;
+        };
+
+        async function createAgent() {
+            const poseStr = document.getElementById('ag-pose').value || "0, 0, 0";
+            const body = {
+                id: parseInt(document.getElementById('ag-id').value),
+                name: { prefix: document.getElementById('ag-pre').value, first_name: document.getElementById('ag-name').value },
+                current_room: document.getElementById('ag-room').value,
+                id_telegram: document.getElementById('ag-telid').value,
+                type: document.getElementById('ag-type').value,
+                virtual: document.getElementById('ag-virt').value === "true",
+                pose: poseStr.split(',').map(Number),
+                capacity: {
+                    speak: parseInt(document.getElementById('ag-c1').value),
+                    hear: parseInt(document.getElementById('ag-c2').value),
+                    see: parseInt(document.getElementById('ag-c3').value),
+                    manipulate: parseInt(document.getElementById('ag-c4').value),
+                    move: parseInt(document.getElementById('ag-c5').value),
+                    perception: parseInt(document.getElementById('ag-c6').value)
+                }
+            };
+            sendPost('agents', body);
+        }
+
+        async function createObject() {
+            const poseStr = document.getElementById('obj-pose').value || "0,0,0";
+            const fposeStr = document.getElementById('obj-fpose').value || "0,0";
+            const body = {
+                id: parseInt(document.getElementById('obj-id').value),
+                name: document.getElementById('obj-name').value,
+                localization: document.getElementById('obj-loc').value,
+                on_top: document.getElementById('obj-top').value || null,
+                pose: poseStr.split(',').map(Number),
+                in_front_pose: fposeStr.split(',').map(Number),
+                resources: {
+                    portable: document.getElementById('obj-port').value === "true",
+                    movement: document.getElementById('obj-move').value === "true",
+                    interactions: document.getElementById('obj-int').value.split(',').map(s => s.trim())
+                }
+            };
+            sendPost('objects', body);
+        }
+
+        async function createRoom() {
+            const frameStr = document.getElementById('room-frame').value || "0,0,0,1";
+            const centerStr = document.getElementById('room-center').value || "0,0";
+            const connStr = document.getElementById('room-conn').value || "";
+            const doorStr = document.getElementById('room-doors').value || "";
+            let area = [];
+            try { area = JSON.parse(document.getElementById('room-area').value || "[]"); } catch(e) {}
+
+            const body = {
+                id: parseInt(document.getElementById('room-id').value),
+                name: document.getElementById('room-name').value,
+                local_frame: frameStr.split(',').map(Number),
+                room_center: centerStr.split(',').map(Number),
+                connections: connStr ? connStr.split(',').map(s => parseInt(s.trim())) : [],
+                doors: doorStr ? doorStr.split(',').map(s => parseInt(s.trim())) : [],
+                area: area
+            };
+            sendPost('rooms', body);
+        }
+
+        async function sendPost(endpoint, body) {
+            if(!body.id) return log("Erro: ID é obrigatório.", true);
+            try {
+                const res = await fetch(`/${endpoint}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(body)
+                });
+                if(res.ok) log(`Sucesso: Registro (ID ${body.id}) enviado para /${endpoint}.`);
+                else log(`Erro no servidor ao registrar em /${endpoint}.`, true);
+            } catch(e) { log("Falha de rede ao tentar registrar.", true); }
+        }
+
+        async function deleteEntity(endpoint, inputId) {
+            const id = document.getElementById(inputId).value;
+            if(!id || !confirm(`Deseja mesmo EXCLUIR permanentemente o ID ${id} de ${endpoint}?`)) return;
+            try {
+                const res = await fetch(`/${endpoint}/${id}`, { method: 'DELETE' });
+                if(res.ok) {
+                    log(`Removido: ID ${id} deletado de /${endpoint}.`);
+                    document.getElementById(inputId).value = '';
+                } else log(`Erro ao deletar ID ${id} de /${endpoint}.`, true);
+            } catch(e) { log("Falha de rede ao tentar deletar.", true); }
+        }
+
+        async function sendTelegram() {
+            const msg = document.getElementById('teleMsg').value;
+            if(!msg) return;
+            const res = await fetch('/telegram', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({telegram: {user: "WebAdmin", user_request: msg}})
+            });
+            if(res.ok) {
+                log("Telegram: Mensagem enviada com sucesso.");
+                document.getElementById('teleMsg').value = '';
+            } else log("Telegram: Erro ao enviar mensagem.", true);
+        }
+    </script>
+</body>
+</html>

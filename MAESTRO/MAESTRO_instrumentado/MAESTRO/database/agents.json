@@ -1,0 +1,390 @@
+{
+    "agents": [
+        {
+            "id": 90,
+            "name": {
+                "prefix": "professor",
+                "first_name": "eric",
+                "last_name": "rohmer"
+            },
+            "id_telegram": 5889623677,
+            "type": "human",
+            "virtual": false,
+            "capacity": {
+                "speak": 100,
+                "listen": 100,
+                "see": 100,
+                "manipulate": 0,
+                "move": 0,
+                "perception": 100
+            },
+            "pose": [
+                23.75,
+                -2.67,
+                180.0
+            ],
+            "current_room": "living_room",
+            "target_list": null
+        },
+        {
+            "id": 36,
+            "name": {
+                "prefix": "student",
+                "first_name": "felipe",
+                "last_name": "mota"
+            },
+            "id_telegram": 1874373002,
+            "type": "human",
+            "virtual": false,
+            "capacity": {
+                "speak": 100,
+                "listen": 100,
+                "see": 100,
+                "manipulate": 100,
+                "move": 100,
+                "perception": 100
+            },
+            "pose": [
+                20.1,
+                -1.05,
+                0.0
+            ],
+            "current_room": "kitchen",
+            "motion": true,
+            "target_list": null
+        },
+        {
+            "id": 37,
+            "name": {
+                "prefix": "student",
+                "first_name": "ervin",
+                "last_name": "bolivar"
+            },
+            "id_telegram": 744930924,
+            "type": "human",
+            "virtual": false,
+            "capacity": {
+                "speak": 100,
+                "listen": 100,
+                "see": 100,
+                "manipulate": 0,
+                "move": 20,
+                "perception": 100
+            },
+            "pose": [
+                20.1,
+                -1.05,
+                0.0
+            ],
+            "current_room": "kitchen",
+            "motion": true,
+            "target_list": null
+        },
+        {
+            "id": 16,
+            "name": {
+                "prefix": "r2",
+                "first_name": "kinova",
+                "last_name": "robotic_arm"
+            },
+            "id_telegram": null,
+            "type": "robot",
+            "virtual": false,
+            "capacity": {
+                "speak": 0,
+                "listen": 0,
+                "see": 100,
+                "manipulate": 100,
+                "move": 0,
+                "perception": 100
+            },
+            "allowed_actions": {
+                "moveto": false,
+                "say": false,
+                "do": [
+                    "pick_up"
+                ]
+            },
+            "pose": [
+                22.0,
+                -6.6,
+                -90.0
+            ],
+            "current_room": "bedroom",
+            "motion": true,
+            "target_list": null
+        },
+        {
+            "id": 69,
+            "name": {
+                "prefix": "r3",
+                "first_name": "mobile",
+                "last_name": "ai"
+            },
+            "id_telegram": null,
+            "type": "robot",
+            "virtual": false,
+            "capacity": {
+                "speak": 100,
+                "listen": 0,
+                "see": 100,
+                "manipulate": 100,
+                "move": 100,
+                "perception": 100
+            },
+            "allowed_actions": {
+                "moveto": true,
+                "say": true,
+                "do": []
+            },
+            "pose": [
+                21.25,
+                -2.84,
+                0.0
+            ],
+            "current_room": "living_room",
+            "motion": true,
+            "target_list": null
+        },
+        {
+            "id": 182,
+            "name": {
+                "prefix": "iot_sensor",
+                "first_name": "motion",
+                "last_name": "sala_de_estar"
+            },
+            "id_telegram": null,
+            "type": "iot",
+            "virtual": "false",
+            "available": true,
+            "capacity": {
+                "speak": 0,
+                "listen": 0,
+                "see": 0,
+                "manipulate": 0,
+                "move": 0,
+                "perception": 100
+            },
+            "allowed_actions": {
+                "moveto": false,
+                "say": false,
+                "do": [
+                    "read"
+                ]
+            },
+            "pose": [
+                19.77,
+                -4.37,
+                0
+            ],
+            "current_room": "living_room",
+            "target_list": null
+        },
+        {
+            "id": 955,
+            "name": {
+                "prefix": "iot_actuator",
+                "first_name": "lamp",
+                "last_name": "living_room"
+            },
+            "id_telegram": null,
+            "type": "iot",
+            "virtual": "false",
+            "available": true,
+            "capacity": {
+                "speak": 0,
+                "listen": 0,
+                "see": 0,
+                "manipulate": 0,
+                "move": 0,
+                "perception": 0
+            },
+            "allowed_actions": {
+                "moveto": false,
+                "say": false,
+                "do": [
+                    "turn_on",
+                    "turn_off"
+                ]
+            },
+            "pose": [
+                19.77,
+                -4.37,
+                0
+            ],
+            "current_room": "living_room",
+            "target_list": null
+        },
+        {
+            "id": 336,
+            "name": {
+                "prefix": "iot_sensor",
+                "first_name": "luminosity",
+                "last_name": "living_room"
+            },
+            "id_telegram": null,
+            "type": "iot",
+            "virtual": "false",
+            "available": true,
+            "capacity": {
+                "speak": 0,
+                "listen": 0,
+                "see": 0,
+                "manipulate": 0,
+                "move": 0,
+                "perception": 100
+            },
+            "allowed_actions": {
+                "moveto": false,
+                "say": false,
+                "do": [
+                    "read"
+                ]
+            },
+            "pose": [
+                19.77,
+                -4.37,
+                0
+            ],
+            "current_room": "living_room",
+            "target_list": null
+        },
+        {
+            "id": 263,
+            "name": {
+                "prefix": "iot_sensor",
+                "first_name": "humidity",
+                "last_name": "living_room"
+            },
+            "id_telegram": null,
+            "type": "iot",
+            "virtual": "false",
+            "available": true,
+            "capacity": {
+                "speak": 0,
+                "listen": 0,
+                "see": 0,
+                "manipulate": 0,
+                "move": 0,
+                "perception": 100
+            },
+            "allowed_actions": {
+                "moveto": false,
+                "say": false,
+                "do": [
+                    "read"
+                ]
+            },
+            "pose": [
+                19.77,
+                -4.37,
+                0
+            ],
+            "current_room": "living_room",
+            "target_list": null
+        },
+        {
+            "id": 13,
+            "name": {
+                "prefix": "iot_sensor",
+                "first_name": "temperature",
+                "last_name": "living_room"
+            },
+            "id_telegram": null,
+            "type": "iot",
+            "virtual": "false",
+            "available": true,
+            "capacity": {
+                "speak": 0,
+                "listen": 0,
+                "see": 0,
+                "manipulate": 0,
+                "move": 0,
+                "perception": 100
+            },
+            "allowed_actions": {
+                "moveto": false,
+                "say": false,
+                "do": [
+                    "read"
+                ]
+            },
+            "pose": [
+                19.77,
+                -4.37,
+                0
+            ],
+            "current_room": "living_room",
+            "target_list": null
+        },
+        {
+            "id": 224,
+            "name": {
+                "prefix": "iot_sensor",
+                "first_name": "enum",
+                "last_name": "living_room"
+            },
+            "id_telegram": null,
+            "type": "iot",
+            "virtual": "false",
+            "available": true,
+            "capacity": {
+                "speak": 0,
+                "listen": 0,
+                "see": 0,
+                "manipulate": 0,
+                "move": 0,
+                "perception": 100
+            },
+            "allowed_actions": {
+                "moveto": false,
+                "say": false,
+                "do": [
+                    "read"
+                ]
+            },
+            "pose": [
+                19.77,
+                -4.37,
+                0
+            ],
+            "current_room": "living_room",
+            "target_list": null
+        },
+        {
+            "id": 512,
+            "name": {
+                "prefix": "iot_actuator",
+                "first_name": "ac_outlet",
+                "last_name": "living_room"
+            },
+            "id_telegram": null,
+            "type": "iot",
+            "virtual": "false",
+            "available": true,
+            "capacity": {
+                "speak": 0,
+                "listen": 0,
+                "see": 0,
+                "manipulate": 0,
+                "move": 0,
+                "perception": 0
+            },
+            "allowed_actions": {
+                "moveto": false,
+                "say": false,
+                "do": [
+                    "turn_on",
+                    "turn_off"
+                ]
+            },
+            "pose": [
+                19.77,
+                -4.37,
+                0
+            ],
+            "current_room": "living_room",
+            "target_list": null
+        }
+    ]
+}

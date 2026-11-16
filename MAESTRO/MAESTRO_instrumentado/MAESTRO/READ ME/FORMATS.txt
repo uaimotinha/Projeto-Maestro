@@ -1,0 +1,80 @@
+Adicionar lista de ações
+
+{"addactions": "moveto(\"p3dx\", \"kinova\")\ndo(\"kinova\", \"pick up\", \"red gummy bear\")\nmoveto(\"p3dx\", \"Eric\")\nsay(\"p3dx\", \"Here you go, Eric. This red gummy bear should help raise your blood sugar!\")"}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Adicionar tarefa
+
+{
+    "taskactions": [
+        {
+            "action": "do, pick up, red gummy bear",
+            "id_agent": 16,
+            "id_task": 2,
+            "status": "b"
+        }
+    ]
+}
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Adicionar raciocínio da LLM
+
+{"addreasoning": "moveto(\"p3dx\", \"kinova\",\"true\")\ndo(\"p3dx\", \"pick up\",\"red gummy bear\",\"false\")\nmoveto(\"p3dx\", \"Eric\",\"true\")\nsay(\"p3dx\", \"Here you go, Eric. This red gummy bear should help raise your blood sugar!\",\"true\")"}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Adicionar Mensagem para contato com a câmera
+
+{"message": " [\n  {\n    \"Color\": \"green\",\n    \"Presence\": true,\n    \"Number\": 1\n  },\n  {\n    \"Color\": \"yellow\",\n    \"Presence\": true,\n    \"Number\": 2\n  },\n  {\n    \"Color\": \"red\",\n    \"Presence\": true,\n    \"Number\": 3\n  }\n]"}
+
+
+TESTE QUANDO TEM SÓ UM DADO CAPTURADO
+{"message": " [\n  {\n    \"Color\": \"yellow\",\n    \"Presence\": true,\n    \"Number\": 2\n  }\n]"}
+
+NOVA VERSÃO UTILIZADA
+{"message": "{\"Color\": \"Green\", \"Presence\": true, \"Number\": 1}, {\"Color\": \"Yellow\", \"Presence\": true, \"Number\": 2}, {\"Color\": \"Red\", \"Presence\": true, \"Number\": 3}"}
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Post em Aruco.json
+
+{
+    "aruco": [
+        {
+            "name": "Eric",
+            "pose": [1,2,1]
+        }
+    ]
+}
+
+{
+    "aruco": [
+        {
+            "name": "Eric",
+            "pose": [1,2,1]
+        },
+        {
+            "name": "Ervin",
+            "pose": [0,2,1]
+        },
+        {
+            "name": "Cesar",
+            "pose": [1,2,3]
+        }
+    ]
+}
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Post em speak.json
+{"speak":[{"text":"bear should help raise your","new":true}]}
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Post em Telegram.json
+{"telegram": {"user": "Ervin", "user_request": "Hdhdjud"}}
+
+{"telegram": {"user": "", "user_request": "", "llm_response":"task finished"}}
+
+{"telegram": {"llm_response": "", "user": "Tárcio", "user_request": "Olá, SMARTHOUSE"}}
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

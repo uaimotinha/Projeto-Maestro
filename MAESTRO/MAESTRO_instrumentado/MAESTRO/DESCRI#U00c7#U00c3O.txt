@@ -1,0 +1,3 @@
+O que mudou em relação ao seu arquivo original é principalmente esta parte: antes o actionmanager.py consultava /taskactions/status sempre a cada 0.2s . Agora ele começa em 0.2s, depois passa para 0.5s e, se a tarefa demorar muito, para 1.0s.
+
+Isso reduz o excesso de polling sem perder muita velocidade nos primeiros segundos da execução.

@@ -1,0 +1,9 @@
+{"id": 2001, "name": "sofa", "pose": [23.75, -2.67, 0], "in_front_pose": [22.25, -2.67, 100], "on_top": null}
+{"id": 2002, "name": "tv", "pose": [19.3, -2.57, 0], "in_front_pose": [20.5, -2.57, 0], "on_top": "cabinet_1"}
+{"id": 2004, "name": "cabinet_1", "pose": [19.41, -0.53, 0], "in_front_pose": [20.31, -0.53, 0], "on_top": "cabinet_1"}
+{"id": 2005, "name": "cabinet_2", "pose": [21.11, -4.0, 0], "in_front_pose": [21.11, -3.1, 0], "on_top": "cabinet_2"}
+{"id": 2007, "name": "refrigerator", "pose": [19.46, -1.62, 0], "in_front_pose": [20.36, -1.62, 0], "on_top": "cabinet_1"}
+{"id": 2008, "name": "water_dispenser", "pose": [19.3, -8.3, 0], "in_front_pose": [20.3, -3.65, 0], "on_top": "cabinet_1"}
+{"id": 2009, "name": "bed", "pose": [23.75, -6.0, 0], "in_front_pose": [22.85, -6.0, 0], "on_top": "cabinet_1"}
+{"id": 2010, "name": "microwave", "pose": [19.68, -1.02, 0], "in_front_pose": [20.58, -1.02, 0], "on_top": "cabinet_1"}
+{"id": 2011, "name": "dispenser", "pose": [20.3, -4.55, 0], "in_front_pose": [20.3, -3.45, 0], "on_top": "cabinet_1"}

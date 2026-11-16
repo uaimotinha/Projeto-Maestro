@@ -1,0 +1,199 @@
+body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+h1, h2 {
+    margin-bottom: 20px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+.logo-arise {
+    width: 600px; /* Largura específica */
+    height: auto; /* Altura automática para manter a proporção */
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    display: inline-block;
+    margin: 10px;
+}
+
+li:last-child {
+    margin-right: 0;
+}
+
+a {
+    text-decoration: none;
+    display: block;
+    width: 150px; /* Tamanho fixo para largura */
+    height: 150px; /* Tamanho fixo para altura */
+    line-height: 150px; /* Para centralizar o texto verticalmente */
+    margin: 10px auto;
+    font-size: 16px;
+    color: rgb(9, 9, 9);
+    font-weight: bold; /* Texto em negrito */
+    border-radius: 10px; /* Bordas arredondadas */
+    text-align: center;
+    transition: background-color 0.3s ease, background-image 0.3s ease;
+    background-repeat: no-repeat; /* Evita a repetição da imagem */
+    background-position: center; /* Posiciona a imagem abaixo do texto */
+    background-size: 80%, 80%;
+}
+.a1 {
+    background-color: #08f5c6; /* Leve verde-água */
+}
+.a1:hover {
+    background-image: url('/static/bottom/agent.png'); /* Imagem de fundo para a classe a1 ao passar o mouse */
+    background-color: #08f5c6; /* Leve verde-água */
+    content: "";
+    font-size: 0; /* Esconde o texto ao passar o mouse */
+    line-height: 1; /* Reseta o line-height ao passar o mouse */
+}
+
+.a2 {
+    background-color: #0595f5; /* Leve azul */
+}
+.a2:hover {
+    background-image: url('/static/bottom/room.png'); /* Imagem de fundo para a classe a2 ao passar o mouse */
+    background-color: #0595f5; /* Leve azul */
+    content: "";
+    font-size: 0; /* Esconde o texto ao passar o mouse */
+    line-height: 1; /* Reseta o line-height ao passar o mouse */
+}
+
+.a3 {
+    background-color: #bf06c5; /* Leve rosa */
+}
+.a3:hover {
+    background-image: url('/static/bottom/object.png'); /* Imagem de fundo para a classe a3 ao passar o mouse */
+    background-color: #bf06c5; /* Leve rosa */
+    content: "";
+    font-size: 0; /* Esconde o texto ao passar o mouse */
+    line-height: 1; /* Reseta o line-height ao passar o mouse */
+}
+
+.a4 {
+    background-color: #fada58; /* Leve amarelo */
+}
+.a4:hover {
+    background-image: url('/static/bottom/action.png'); /* Imagem de fundo para a classe a4 ao passar o mouse */
+    background-color: #fada58; /* Leve amarelo */
+    content: "";
+    font-size: 0; /* Esconde o texto ao passar o mouse */
+    line-height: 1; /* Reseta o line-height ao passar o mouse */
+}
+a:hover {
+    background-color: #06fd0e; /* Verde escuro no hover */
+}
+/* Estilos específicos para o botão "Voltar para a página inicial" */
+.btn-voltar {
+    width: 200px; /* Aumenta a largura do botão */
+    height: 50px; /* Reduz a altura do botão */
+    line-height: 50px; /* Para centralizar o texto verticalmente */
+    background-color: #ef3a52; /* Cor laranja */
+    color: black; /* Cor do texto */
+    border-radius: 10px; /* Bordas arredondadas */
+    margin-top: 20px; /* Espaçamento superior */
+    text-align: center; /* Centraliza o texto horizontalmente */
+    display: inline-block; /* Garante que o botão se comporte como um elemento inline-block */
+    font-size: 16px; /* Tamanho do texto */
+    font-weight: bold; /* Negrito para o texto */
+    padding: 0; /* Remove qualquer padding adicional */
+    overflow: hidden; /* Esconde qualquer conteúdo que saia do botão */
+    white-space: nowrap; /* Impede a quebra de linha dentro do botão */
+}
+.btn-voltar:hover {
+    background-color: #ff7f00; /* Cor laranja escuro no hover */
+}
+.btn-superior {
+    width: 200px; /* Aumenta a largura do botão */
+    height: 50px; /* Reduz a altura do botão */
+    line-height: 50px; /* Para centralizar o texto verticalmente */
+    color: black; /* Cor do texto */
+    border-radius: 10px; /* Bordas arredondadas */
+    margin-top: 20px; /* Espaçamento superior */
+    text-align: center; /* Centraliza o texto horizontalmente */
+    display: inline-block; /* Garante que o botão se comporte como um elemento inline-block */
+    font-size: 16px; /* Tamanho do texto */
+    font-weight: bold; /* Negrito para o texto */
+    padding: 0; /* Remove qualquer padding adicional */
+    overflow: hidden; /* Esconde qualquer conteúdo que saia do botão */
+    white-space: nowrap; /* Impede a quebra de linha dentro do botão */
+}
+.btn-superior:hover {
+    background-color: #00ffd5; /* Cor laranja escuro no hover */
+}
+
+/* Media Query para tablet em paisagem */
+@media (min-width: 768px) and (orientation: landscape) {
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    li {
+        margin: 20px;
+    }
+
+    a {
+        width: 200px;
+        height: 200px;
+        line-height: 200px;
+        font-size: 18px;
+    }
+}
+
+table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #0f0f0f;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #09b4fd67;
+}
+
+tr:hover {
+    background-color: #7de0eb;
+}
+/* Estilo para a linha de título */
+.title-row td {
+    background-color: #09b4fd67;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px;
+}
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, auto); /* Define o tamanho das colunas com base no conteúdo */
+    gap: 10px; /* Espaçamento entre as células */
+    max-width: 800px; /* Largura máxima da grade */
+    margin: 0 auto; /* Centraliza a grade na página */
+}
+
+.grid-item {
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+}
+
+.footer-image {
+    max-width: 100%; /* Garante que as imagens não ultrapassem a largura da célula */
+    height: auto; /* Permite que a altura das imagens seja ajustada proporcionalmente */
+}

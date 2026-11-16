@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARISE - Gestão de Agentes</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+    <style>
+        body, html { height: 100%; margin: 0; display: flex; flex-direction: column; font-family: Arial, sans-serif; background-color: #ffffff; }
+        
+        .main-content { flex: 1; padding: 20px; display: flex; flex-direction: column; }
+        
+        h1 { margin-top: 0; }
+
+        /* Barra de Busca */
+        .search-container { margin-bottom: 15px; }
+        .search-bar { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+
+        /* Tabela */
+        table { width: 100%; border-collapse: collapse; background: white; margin-bottom: 10px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; font-size: 13px; }
+        th { background-color: #f2f2f2; }
+
+        /* Barras de Capacidade Aprimoradas */
+        .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; min-width: 250px; }
+        .cap-item { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: bold; }
+        .bar-bg { flex: 1; background: #dee2e6; height: 10px; border-radius: 5px; overflow: hidden; min-width: 50px; border: 1px solid #ced4da; }
+        .bar-fill { height: 100%; background: #28a745; box-shadow: inset 0 0 2px rgba(0,0,0,0.2); }
+        .cap-icon { font-size: 18px; }
+
+        /* Legenda de Capacidades Centralizada */
+        .capacity-legend { 
+            background: #f9f9f9; 
+            padding: 15px; 
+            border: 1px solid #eee; 
+            border-radius: 4px; 
+            font-size: 12px; 
+            color: #444;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .legend-items { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 25px; 
+            margin-top: 10px; 
+            justify-content: center; 
+            align-items: center;
+        }
+
+        /* Menu de Pose Horizontal */
+        .pose-settings { 
+            background: #f1f3f5; 
+            padding: 15px; 
+            border-radius: 6px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .pose-settings input, .pose-settings select { padding: 6px; border: 1px solid #ccc; border-radius: 4px; }
+        .btn-update { padding: 7px 15px; background: #333; color: white; border: none; border-radius: 4px; cursor: pointer; }
+
+        /* Botão Voltar (Preto conforme padrão) */
+        .btn-voltar { 
+            display: block; 
+            width: fit-content; 
+            margin: 20px auto; 
+            text-align: center; 
+            text-decoration: none; 
+            color: #000000; 
+            font-weight: bold; 
+        }
+
+        .footer { text-align: center; padding: 20px 0; width: 100%; }
+        .footer-content { display: flex; justify-content: center; align-items: center; gap: 30px; }
+        .footer img { height: 40px; }
+        hr { border: none; background-color: #ccc; height: 1px; width: 100%; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="main-content">
+        <h1>Agentes do Sistema</h1>
+
+        <div class="search-container">
+            <input type="text" id="idSearch" class="search-bar" placeholder="Filtrar por ID, Nome ou Tipo..." onkeyup="filtrarAgentes()">
+        </div>
+        
+        <table id="agents-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Agente</th>
+                    <th>Telegram</th>
+                    <th>Tipo</th>
+                    <th>Virtual</th>
+                    <th>Capacidades (%)</th>
+                    <th>Pose [X, Y, θ]</th>
+                    <th>Sala</th>
+                </tr>
+            </thead>
+            <tbody id="agents-body"></tbody>
+        </table>
+
+        <div class="capacity-legend">
+            <strong>Legenda das Capacidades:</strong>
+            <div class="legend-items">
+                <span>🗣️ Fala</span> 
+                <span>👂 Audição</span> 
+                <span>👁️ Visão</span>
+                <span>🦾 Manipulação</span> 
+                <span>🚜 Movimento</span> 
+                <span>🧠 Perceção</span>
+            </div>
+        </div>
+
+        <div class="pose-settings">
+            <strong>📍 Alterar Pose:</strong>
+            <select id="sel-agent"></select>
+            <input type="number" step="0.1" id="in-x" placeholder="X" style="width: 65px;">
+            <input type="number" step="0.1" id="in-y" placeholder="Y" style="width: 65px;">
+            <input type="number" step="0.1" id="in-th" placeholder="θ" style="width: 65px;">
+            <button class="btn-update" onclick="submitPose()">Atualizar Pose</button>
+        </div>
+
+        <a href="/" class="btn-voltar">Return to home page</a>
+    </div>
+
+    <div class="footer">
+        <hr>
+        <div class="footer-content">
+            <img src="/static/adrolab.jpg" alt="ADROLAB">
+            <img src="/static/feec.png" alt="FEEC">
+            <img src="/static/unicamp.jpg" alt="UNICAMP">
+        </div>
+    </div>
+
+    <script>
+        let rawData = [];
+
+        function renderProgressBar(icon, value) {
+            const val = value || 0;
+            return `
+                <div class="cap-item" title="${val}%">
+                    <span class="cap-icon">${icon}</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width: ${val}%"></div></div>
+                </div>`;
+        }
+
+        async function fetchAgentes() {
+            try {
+                const response = await fetch('/agents');
+                const json = await response.json();
+                rawData = json.agents || [];
+                atualizarInterface(rawData);
+            } catch (err) { console.error("Erro ao carregar agentes:", err); }
+        }
+
+        function atualizarInterface(lista) {
+            const tbody = document.getElementById('agents-body');
+            const select = document.getElementById('sel-agent');
+            
+            tbody.innerHTML = '';
+            select.innerHTML = '';
+
+            lista.forEach(a => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${a.id}</td>
+                        <td><strong>${a.name.prefix || ''} ${a.name.first_name}</strong></td>
+                        <td><code>${a.id_telegram || '-'}</code></td>
+                        <td>${a.type}</td>
+                        <td>${a.virtual ? 'Sim' : 'Não'}</td>
+                        <td>
+                            <div class="cap-grid">
+                                ${renderProgressBar('🗣️', a.capacity.speak)}
+                                ${renderProgressBar('👂', a.capacity.listen)}
+                                ${renderProgressBar('👁️', a.capacity.see)}
+                                ${renderProgressBar('🦾', a.capacity.manipulate)}
+                                ${renderProgressBar('🚜', a.capacity.move)}
+                                ${renderProgressBar('🧠', a.capacity.perception)}
+                            </div>
+                        </td>
+                        <td>[${a.pose ? a.pose.join(', ') : '0, 0, 0'}]</td>
+                        <td>${a.current_room || '-'}</td>
+                    </tr>
+                `;
+                select.innerHTML += `<option value="${a.id}">${a.name.first_name} (${a.id})</option>`;
+            });
+        }
+
+        function filtrarAgentes() {
+            const term = document.getElementById('idSearch').value.toLowerCase();
+            const filtrados = rawData.filter(a => 
+                a.id.toString().includes(term) || 
+                a.name.first_name.toLowerCase().includes(term) ||
+                a.type.toLowerCase().includes(term)
+            );
+            atualizarInterface(filtrados);
+        }
+
+        async function submitPose() {
+            const id = document.getElementById('sel-agent').value;
+            const body = {
+                x: parseFloat(document.getElementById('in-x').value || 0),
+                y: parseFloat(document.getElementById('in-y').value || 0),
+                th: parseFloat(document.getElementById('in-th').value || 0)
+            };
+            const res = await fetch(`/agents/${id}/pose`, {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(body)
+            });
+            if(res.ok) { 
+                alert("Pose do agente " + id + " atualizada!"); 
+                fetchAgentes(); 
+            }
+        }
+
+        window.onload = fetchAgentes;
+    </script>
+</body>
+</html>
